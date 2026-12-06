@@ -59,12 +59,15 @@
   .btn { display: inline-block; background: var(--ink); color: var(--bg); text-decoration: none; padding: 9px 18px; border-radius: 999px; font-size: 14px; font-weight: 500; }
   .btn:hover { background: var(--accent); color: var(--bg); }
   main > *:nth-child(n+9) { animation-delay: .4s; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .greet { display: inline-block; transition: opacity .35s ease, transform .35s ease; }
+  .greet.out { opacity: 0; transform: translateY(-6px); }
 </style>
 </head>
 <body>
 <button class="theme" type="button" id="theme" aria-label="Switch colour theme">Light / dark</button>
 <main>
-  <h1>Hello, I’m Olusola!</h1>
+  <h1><span class="sr">Hello, I’m Olusola!</span><span aria-hidden="true"><bdi class="greet" lang="en" data-greet>Hello</bdi>, I’m Olusola!</span></h1>
   <div class="meta">You can call me Sola · Last updated December 2026</div>
 
   <p>I’m a product designer based in the UK 🇬🇧, with 5+ years of experience designing digital products. I work at the intersection of fintech, technology and complex operational systems, turning complicated problems into simple, intuitive experiences that people can trust and get things done with.</p>
@@ -103,6 +106,22 @@
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
     });
+  })();
+</script>
+<script>
+  (function () {
+    var el = document.querySelector('[data-greet]');
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var words = [['Hello','en','English'],['Ẹ káàbọ̀','yo','Yoruba'],['Bonjour','fr','French'],['¡Hola','es','Spanish'],['Olá','pt','Portuguese'],['Hallo','de','German'],['Ciao','it','Italian'],['こんにちは','ja','Japanese'],['안녕하세요','ko','Korean'],['مرحباً','ar','Arabic'],['Jambo','sw','Swahili'],['你好','zh','Chinese']];
+    var i = 0;
+    setInterval(function () {
+      el.classList.add('out');
+      setTimeout(function () {
+        i = (i + 1) % words.length;
+        el.textContent = words[i][0]; el.lang = words[i][1]; el.title = words[i][2];
+        el.classList.remove('out');
+      }, 350);
+    }, 2500);
   })();
 </script>
 </body>
