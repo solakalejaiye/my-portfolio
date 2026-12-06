@@ -1,12 +1,5 @@
-# My Portfolio
+# olusolakalejaiye.com
 
-A personal portfolio built with [Next.js](https://nextjs.org/).
+Temporary calling card for Sola Kalejaiye, a single static `index.html`.
 
-## Development
-
-```bash
-npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
+The previous Next.js site is kept on the `backup-nextjs-portfolio` branch.
