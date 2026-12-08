@@ -8,4 +8,4 @@ The previous Next.js site is kept on the `backup-nextjs-portfolio` branch.
 
 - `index.html` head: title, description, canonical, Open Graph / Twitter cards, and Person + ProfilePage JSON-LD.
 - `robots.txt`, `sitemap.xml` (update `lastmod` when the page changes).
-- `og-image.png` (1200×630 social preview), `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`.
+- `og-image.png` (1200×630 social preview), `favicon-32.png`, `favicon-64.png` (chrome silhouette from Sola's photo), `apple-touch-icon.png`.
