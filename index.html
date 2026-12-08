@@ -118,7 +118,10 @@
   .updated { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-family: "Geist Mono", ui-monospace, monospace; font-size: 12.5px; color: var(--muted); }
   .nw { white-space: nowrap; }
   .bust-wrap { display: flex; justify-content: center; margin-top: 72px; }
-  .bust { display: block; width: 88px; height: auto; }
+  .bust { display: block; width: 88px; height: auto; opacity: .72; transition: opacity .3s;
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 98%); mask-image: linear-gradient(to bottom, #000 45%, transparent 98%); }
+  :root[data-theme="light"] .bust { opacity: .8; mix-blend-mode: multiply; }
+  .bust:hover { opacity: 1; }
   strong { font-weight: 500; }
   .status { line-height: 1.5; align-items: flex-start; }
   .status::before { flex: none; margin-top: 7px; }
