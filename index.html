@@ -117,6 +117,8 @@
   nav { border-top: 0; padding-top: 0; margin-top: 28px; }
   .updated { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-family: "Geist Mono", ui-monospace, monospace; font-size: 12.5px; color: var(--muted); }
   .nw { white-space: nowrap; }
+  .updated { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .bust { display: block; width: 72px; height: auto; flex: none; margin-bottom: -2px; }
   strong { font-weight: 500; }
   .status { line-height: 1.5; align-items: flex-start; }
   .status::before { flex: none; margin-top: 7px; }
@@ -150,7 +152,10 @@
     <a href="https://www.figma.com/deck/Gh7CPuAnTPRw27RmOXvuCl/Case-Presentation---Dec25?node-id=2163-49018" target="_blank" rel="noopener">Selected work</a>
   </nav>
 
-  <div class="updated">Last updated: November 2026</div>
+  <footer class="updated">
+    <span>Last updated: November 2026</span>
+    <img class="bust" src="/bust.webp" alt="Chrome bust of Sola" width="72" height="80" loading="lazy" decoding="async">
+  </footer>
 </main>
 <script>
   (function () {
